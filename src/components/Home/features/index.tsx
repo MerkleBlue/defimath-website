@@ -15,7 +15,7 @@ const Features = () => {
             </h2>
             <p className="text-muted text-18 mb-7">
               Pricing options on-chain used to mean off-chain oracles or
-              hand-rolled approximations. DeFiMath gives you 40+ Solidity
+              hand-rolled approximations. DeFiMath gives you 50+ Solidity
               primitives - Black-Scholes, Greeks, implied vol, rates, statistics
               - at gas costs lower than a single storage read, with precision
               under 1e-12.

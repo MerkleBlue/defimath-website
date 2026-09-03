@@ -108,7 +108,7 @@ export const featuresData: {
   { value: "2,582 gas", description: "full Black-Scholes option pricing (call or put) at < 5e-12 rel. error" },
   { value: "< 1e-12 rel. error", description: "on math primitives, verified against reference implementations" },
   {
-    value: "40+ primitives",
+    value: "50+ primitives",
     description: "Black-Scholes, binaries, Greeks, IV solver, futures, rates, statistics",
     link: { href: "/docs/", label: "See the full list" },
   },

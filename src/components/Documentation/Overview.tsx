@@ -21,7 +21,7 @@ export const Overview = () => {
       </div>
       <p className="text-base font-medium text-muted text-opacity-95 mt-3">
         DeFiMath is a pure-Solidity library of gas-optimized 18-decimal
-        fixed-point math primitives — 40+ functions spanning math, derivatives
+        fixed-point math primitives — 50+ functions spanning math, derivatives
         (Black-Scholes, binary options, futures), rates, and statistics.
       </p>
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6">
