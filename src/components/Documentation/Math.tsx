@@ -101,11 +101,11 @@ export const Math = async () => {
       <h3 id="testing" className="text-xl font-semibold text-white mt-10 mb-3 scroll-mt-28 md:scroll-mt-[180px]">Testing</h3>
       <p className="text-base font-medium text-muted text-opacity-95">
         <span className="text-white font-semibold">Hardhat correctness layer.</span>{" "}
-        253 tests across 21 function groups. Each function is validated against the corresponding JavaScript reference (<code className="text-primary">Math.exp</code>, <code className="text-primary">Math.log</code>, <code className="text-primary">Math.sqrt</code>, <code className="text-primary">math-erf</code>) over ~200-sample sweeps that cover the full operational domain. Per-function precision thresholds match the table above. Limit tests pin behavior at min and max valid inputs; failure tests cover every documented revert path.
+        257 tests across 21 function groups. Each function is validated against the corresponding JavaScript reference (<code className="text-primary">Math.exp</code>, <code className="text-primary">Math.log</code>, <code className="text-primary">Math.sqrt</code>, <code className="text-primary">math-erf</code>) over ~200-sample sweeps that cover the full operational domain. Per-function precision thresholds match the table above. Limit tests pin behavior at min and max valid inputs; failure tests cover every documented revert path.
       </p>
       <p className="text-base font-medium text-muted text-opacity-95 mt-4">
         <span className="text-white font-semibold">Foundry property-fuzz layer.</span>{" "}
-        33 mathematical properties, each fuzzed with 32,000 random inputs per CI run (= <span className="text-white font-semibold">1,056,000 random executions</span>). Counterexamples are automatically shrunk on failure.
+        35 mathematical properties, each fuzzed with 32,000 random inputs per CI run (= <span className="text-white font-semibold">1,120,000 random executions</span>). Counterexamples are automatically shrunk on failure.
       </p>
       <div className="rounded-md border border-dark_border border-opacity-60 overflow-x-auto mt-4">
         <table className="w-full text-base">
