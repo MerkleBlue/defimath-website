@@ -1,8 +1,8 @@
 # DeFiMath
 
-> Gas-optimized Solidity library for DeFi math: options pricing, Greeks, implied-volatility solver, interest rates, and portfolio statistics. Pure Solidity, MIT-licensed, no runtime dependencies. Validated by a two-layer test suite: 755 Hardhat correctness tests + 114 Foundry property-based fuzz tests (3.65M random executions per CI run). Built on the new CLZ opcode (EIP-7939, EVM Osaka) for headline gas wins: Black-Scholes call pricing in 2,582 gas (~5.2× cheaper than Derivexyz), binary call in 1,913 gas (~8.5× cheaper than Haptic), cube root in 340 gas (~37% cheaper than Solady's cbrtWad), and natural log in 390 gas at 18-decimal fixed-point precision.
+> Gas-optimized Solidity library for DeFi math: options pricing, Greeks, implied-volatility solver, interest rates, and portfolio statistics. Pure Solidity, MIT-licensed, no runtime dependencies. Validated by a two-layer test suite: 759 Hardhat correctness tests + 116 Foundry property-based fuzz tests (3.71M random executions per CI run). Built on the new CLZ opcode (EIP-7939, EVM Osaka) for headline gas wins: Black-Scholes call pricing in 2,582 gas (~5.2× cheaper than Derivexyz), binary call in 1,913 gas (~8.5× cheaper than Haptic), cube root in 340 gas (~37% cheaper than Solady's cbrtWad), and natural log in 390 gas at 18-decimal fixed-point precision.
 
-Requires Solidity `^0.8.31` and `evmVersion: "osaka"`. Install: `npm install defimath-lib`.
+Requires Solidity `>=0.8.31 <0.10.0` — any 0.8.31+ or 0.9.x compiler — and `evmVersion: "osaka"`. Install: `npm install defimath-lib`.
 
 ## Math primitives
 
@@ -19,14 +19,14 @@ Requires Solidity `^0.8.31` and `evmVersion: "osaka"`. Install: `npm install def
 
 - [Black-Scholes](https://defimath.com/docs/black-scholes/): Black-Scholes European call/put pricing, full Greeks (delta, gamma, theta, vega), Newton-Raphson IV solver. `call` 2,582 gas, `put` 2,592 gas, `delta` 1,661 gas, `vega` 1,373 gas
 - [Black-76](https://defimath.com/docs/black-76/): Black-76 European call/put pricing on a future (dated futures options), full Greeks, Newton-Raphson IV solver. `call` 2,552 gas, `put` 2,565 gas, `delta` 1,915 gas, `vega` 1,659 gas
-- [Binary options](https://defimath.com/docs/binary/): Cash-or-nothing binary call/put + full Greeks. `call` 1,913 gas, `put` 1,918 gas (~8.5× cheaper than Haptic 16,218)
+- [Binary options](https://defimath.com/docs/binary/): Cash-or-nothing binary call/put + full Greeks. `call` 1,913 gas, `put` 1,918 gas (~8.5× cheaper than Haptic 16,212)
 - [Futures](https://defimath.com/docs/futures/): Continuous-compounding futures pricing
 - [Rates](https://defimath.com/docs/rates/): Compound interest, present value, log returns, APR↔APY conversions, yield to maturity, IRR. `internalRateOfReturn` solves Σ Cᵢ·e^(−r·tᵢ)=0 via Newton-Raphson
 - [Statistics](https://defimath.com/docs/statistics/): `mean`, `stdDev`, `weightedAverage`, `historicalVolatility`, `sharpeRatio`, `maxDrawdown`, `valueAtRisk`, `conditionalValueAtRisk` (CVaR / expected shortfall)
 
 ## Testing
 
-- [Testing approach](https://defimath.com/docs/#testing): Two independent test layers. Hardhat: 755 tests validating against external JS references (`Math`, `math-erf`, `black-scholes`, `greeks`, `simple-statistics`) with strict-equality gas-regression gates. Foundry: 114 mathematical properties organized into round-trips, monotonicity, identities, output bounds, and symmetries; 32,000 fuzz runs per property = 3.65M random executions per CI run, with automatic counterexample shrinking.
+- [Testing approach](https://defimath.com/docs/#testing): Two independent test layers. Hardhat: 759 tests validating against external JS references (`Math`, `math-erf`, `black-scholes`, `greeks`, `simple-statistics`) with strict-equality gas-regression gates. Foundry: 116 mathematical properties organized into round-trips, monotonicity, identities, output bounds, and symmetries; 32,000 fuzz runs per property = 3.71M random executions per CI run, with automatic counterexample shrinking.
 
 ## Gas comparison vs other libraries
 
@@ -40,7 +40,7 @@ DeFiMath / Solady / PRBMath / ABDK / SolStat — lower is better:
 - `stdNormPDF`: 320 / — / — / — / 761
 - `erf`: 649 / — / — / — / 2,876
 - Black-Scholes `call`: 2,582 / — / — / — / — (vs Derivexyz 13,360 — 5.2× cheaper, Premia 20,623, Party1983 35,963, Dopex 88,969)
-- binary `call`: 1,913 (vs Haptic 16,218 — 8.5× cheaper)
+- binary `call`: 1,913 (vs Haptic 16,212 — 8.5× cheaper)
 
 ## Blog
 
@@ -50,11 +50,12 @@ DeFiMath / Solady / PRBMath / ABDK / SolStat — lower is better:
 
 - [GitHub: defimath](https://github.com/MerkleBlue/defimath): Library source, tests, full docs
 - [GitHub: defimath-compare](https://github.com/MerkleBlue/defimath-compare): Reproducible gas + precision benchmarks against PRBMath, ABDK, Solady, SolStat, Derivexyz, Premia, Party1983, Dopex, Haptic
-- [npm: defimath-lib](https://www.npmjs.com/package/defimath-lib): Latest published package (currently v4.1.0)
+- [npm: defimath-lib](https://www.npmjs.com/package/defimath-lib): Latest published package (currently v4.2.0)
 
 ## Optional
 
 - [News](https://defimath.com/news/): Release notes and announcements
+- [v4.2.0 release notes](https://defimath.com/news/2026-12-28-defimath-v4-2-0-released/): Solidity 0.9 compatibility. The source pragma widens from `^0.8.31` to the range `>=0.8.31 <0.10.0`, so the library now imports under any 0.8.31+ or 0.9.x compiler; solc 0.9.0 compiles it and passes all 875 tests. The canonical build moves from solc 0.8.36 to 0.8.39, which cuts implied-volatility gas on all four solver paths: Black-Scholes IV 11,668→11,564 (call) and 11,743→11,625 (put), Black-76 IV 11,760→11,663 (call) and 11,802→11,705 (put). No Solidity source changed and no API moved — drop-in from v4.1.0. 759 Hardhat tests, 116 Foundry properties (3.71M executions per CI run).
 - [v4.1.0 release notes](https://defimath.com/news/2026-08-17-defimath-v4-1-0-released/): adds `stdNormPDF`, the standard normal probability density φ(x), at 320 gas / 3.0e-16 max abs error — 2.4× cheaper than SolStat (761) and about half the cost of its own integral `stdNormCDF` (618). One exponential on x²/2 with the 1/√(2π) normalisation carried at 36 decimals and folded into a single divide; sign folds away for free since x² is sign-free. Never reverts, saturates to 0 at |x| ≥ 9.1. No breaking changes — drop-in from v4.0.0. 755 Hardhat tests, 114 Foundry properties (3.65M executions per CI run).
 - [v4.0.0 release notes](https://defimath.com/news/2026-08-06-defimath-v4-0-0-released/): new Black-76 module prices European options on a future — call/put, four Greeks, and a Newton-Raphson IV solver, from 2,552 gas. Libraries renamed for a cleaner API (DeFiMathOptions→BlackScholes, DeFiMathBinary→BinaryOptions, finance/ split into rates/ + statistics/, callOptionPrice→call). Expired-put delta sign bug fixed. 740 Hardhat tests, 114 Foundry properties (3.65M executions per CI run).
 - [v3.7.0 release notes](https://defimath.com/news/2026-07-25-defimath-v3-7-0-released/): exp rebuilt on a two-stage range reduction + [3,3] Padé approximant (327→289 gas); the saving cascades across options, binaries, futures, and rates (callOptionPrice 2,708→2,582, continuousToDiscrete 491→375, expm1 407→295). Tighter, explicitly-enforced error bounds across primitives — pow gains an absolute bound (1e-14). Gas + precision figures consolidated into Constants.mjs; 640 Hardhat tests. EXP_UPPER_BOUND tightened to 135e18.
