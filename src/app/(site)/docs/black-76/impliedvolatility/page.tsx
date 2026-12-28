@@ -4,8 +4,8 @@ import { FunctionDetail } from "@/components/Documentation/FunctionDetail";
 import { MathBlock } from "@/components/Documentation/Formula";
 
 export const metadata: Metadata = {
-    title: "Solidity Black-76 Implied Volatility - 11760/11802 Gas Fixed-Point - DeFiMath Docs",
-    description: "Solidity Black-76 implied volatility solver (Newton-Raphson) on a future, 18-decimal fixed-point — 11,760 / 11,802 gas (call / put), 1e-6 max rel. error. Inverts the pricer to recover σ.",
+    title: "Solidity Black-76 Implied Volatility - 11663/11705 Gas Fixed-Point - DeFiMath Docs",
+    description: "Solidity Black-76 implied volatility solver (Newton-Raphson) on a future, 18-decimal fixed-point — 11,663 / 11,705 gas (call / put), 1e-6 max rel. error. Inverts the pricer to recover σ.",
     alternates: { canonical: "/docs/black-76/impliedvolatility/" },
 };
 
@@ -20,7 +20,7 @@ export default function Page() {
             module="Black-76"
             name="impliedVolatility"
             summary="Computes implied volatility from a market option price on a future using Newton-Raphson."
-            gas="11,760 / 11,802"
+            gas="11,663 / 11,705"
             relError="1e-6"
             relErrorWhen="when σ ≥ 1"
             absError="2e-6"

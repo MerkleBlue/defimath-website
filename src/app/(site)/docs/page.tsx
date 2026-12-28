@@ -43,7 +43,7 @@ type BenchmarkRow = { fn: string; defimath: string; nextBest: string; nextLib: s
 const BENCHMARKS: BenchmarkRow[] = [
     { fn: "BlackScholes.call",  defimath: "2,582", nextBest: "13,360", nextLib: "Derivexyz", multiple: "5.2×", highlight: true },
     { fn: "BlackScholes.put",   defimath: "2,592", nextBest: "13,363", nextLib: "Derivexyz", multiple: "5.2×", highlight: true },
-    { fn: "BinaryOptions.call", defimath: "1,913", nextBest: "16,218", nextLib: "Haptic",    multiple: "8.5×", highlight: true },
+    { fn: "BinaryOptions.call", defimath: "1,913", nextBest: "16,212", nextLib: "Haptic",    multiple: "8.5×", highlight: true },
     { fn: "BlackScholes.delta", defimath: "1,661", nextBest: "8,621",  nextLib: "Derivexyz", multiple: "5.2×", highlight: true },
     { fn: "BlackScholes.vega",  defimath: "1,373", nextBest: "7,490",  nextLib: "Derivexyz", multiple: "5.5×", highlight: true },
     { fn: "Math.ln",            defimath: "390",   nextBest: "518",    nextLib: "Solady",    multiple: "1.3×", highlight: false },

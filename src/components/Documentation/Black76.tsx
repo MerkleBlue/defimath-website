@@ -43,7 +43,7 @@ export const Black76 = async () => {
           { name: "gamma", gas: "1,704", description: "Second derivative w.r.t. future (Γcall = Γput under put-call parity)", href: "/docs/black-76/gamma/" },
           { name: "theta", gas: "3,255", description: "Time decay, per day — returns (Θcall, Θput)", href: "/docs/black-76/theta/" },
           { name: "vega", gas: "1,659", description: "Sensitivity per 1% vol (νcall = νput under put-call parity)", href: "/docs/black-76/vega/" },
-          { name: "impliedVolatility", gas: "11,760 / 11,802", description: "IV solver via Newton-Raphson (call / put)", href: "/docs/black-76/impliedvolatility/" },
+          { name: "impliedVolatility", gas: "11,663 / 11,705", description: "IV solver via Newton-Raphson (call / put)", href: "/docs/black-76/impliedvolatility/" },
         ]}
       />
       <InstallCommand className="mt-6" />
