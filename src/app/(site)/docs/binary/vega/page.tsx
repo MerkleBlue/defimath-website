@@ -5,7 +5,7 @@ import { MathBlock } from "@/components/Documentation/Formula";
 
 export const metadata: Metadata = {
     title: "Solidity Binary Option Vega - 1805 Gas Fixed-Point - DeFiMath Docs",
-    description: "Solidity binary cash-or-nothing vega (per 1% vol move) for call and put, 18-decimal fixed-point — 1,805 gas, 1e-14 max abs. error. Signed; changes sign at the strike.",
+    description: "Solidity binary cash-or-nothing vega (per 1% vol move) for call and put, 18-decimal fixed-point — 1,805 gas, 2e-14 max abs. error. Signed; changes sign at the strike.",
     alternates: { canonical: "/docs/binary/vega/" },
 };
 
@@ -21,7 +21,7 @@ export default function Page() {
             name="vega"
             summary="Computes Vega for binary cash-or-nothing call and put options using the Black-Scholes model (per 1% vol move)."
             gas="1,805"
-            absError="1e-14"
+            absError="2e-14"
             signature={`function vega(
     uint128 spot,
     uint128 strike,
@@ -58,7 +58,7 @@ export default function Page() {
                         Like <Link href="/docs/binary/gamma/" className="text-primary underline">binary gamma</Link>, the <code className="text-primary">d₁</code> factor makes it sign-changing: raising volatility pushes probability toward the tail on one side of the strike and away on the other, so vega flips sign at-the-money. The density <code className="text-primary">φ(d₂)</code> uses <code className="text-primary">Math.exp</code>, the discount factor <code className="text-primary">e^(−rT)</code> uses <code className="text-primary">Math.expPositive</code>, and <code className="text-primary">√T</code> / <code className="text-primary">ln(spot/strike)</code> use <code className="text-primary">Math.sqrtTime</code> / <Link href="/docs/math/ln/" className="text-primary underline">Math.ln</Link>.
                     </p>
                     <p>
-                        On the supported domain the magnitude stays well below 1, so the suite enforces an <span className="text-white font-semibold">absolute</span> error only — <code className="text-primary">1e-14</code> per 1% vol — with no relative bound. Head-to-head measurements live in <a href="https://github.com/MerkleBlue/defimath-compare" target="_blank" rel="noopener noreferrer" className="text-primary underline">defimath-compare</a>.
+                        On the supported domain the magnitude stays well below 1, so the suite enforces an <span className="text-white font-semibold">absolute</span> error only — <code className="text-primary">2e-14</code> per 1% vol — with no relative bound. Head-to-head measurements live in <a href="https://github.com/MerkleBlue/defimath-compare" target="_blank" rel="noopener noreferrer" className="text-primary underline">defimath-compare</a>.
                     </p>
                 </>
             )}

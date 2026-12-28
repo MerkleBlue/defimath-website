@@ -5,7 +5,7 @@ import { MathBlock } from "@/components/Documentation/Formula";
 
 export const metadata: Metadata = {
     title: "Solidity Binary Option Theta - 3161 Gas Fixed-Point - DeFiMath Docs",
-    description: "Solidity binary cash-or-nothing theta (time decay per day) for call and put, 18-decimal fixed-point — 3,161 gas, 1e-14 max abs. error.",
+    description: "Solidity binary cash-or-nothing theta (time decay per day) for call and put, 18-decimal fixed-point — 3,161 gas, 2e-14 max abs. error.",
     alternates: { canonical: "/docs/binary/theta/" },
 };
 
@@ -21,7 +21,7 @@ export default function Page() {
             name="theta"
             summary="Computes Theta for binary cash-or-nothing call and put options using the Black-Scholes model (per day)."
             gas="3,161"
-            absError="1e-14"
+            absError="2e-14"
             signature={`function theta(
     uint128 spot,
     uint128 strike,
@@ -59,7 +59,7 @@ export default function Page() {
                         The shared decay term <code className="text-primary">e^(−rT)·φ(d₂)·(d₁/2T − r/σ√T)</code> is computed once and reused for both; only the sign and the carry term <code className="text-primary">r·e^(−rT)·Φ(±d₂)</code> differ. The density uses <code className="text-primary">Math.exp</code>, the discount factor <code className="text-primary">Math.expPositive</code>, the carry CDF <Link href="/docs/math/stdnormcdf/" className="text-primary underline">Math.stdNormCDF</Link>, and <code className="text-primary">√T</code> / <code className="text-primary">ln(spot/strike)</code> use <code className="text-primary">Math.sqrtTime</code> / <Link href="/docs/math/ln/" className="text-primary underline">Math.ln</Link>.
                     </p>
                     <p>
-                        On the supported domain the magnitude stays well below 1, so the suite enforces an <span className="text-white font-semibold">absolute</span> error only — <code className="text-primary">1e-14</code> per day — with no relative bound. Head-to-head measurements live in <a href="https://github.com/MerkleBlue/defimath-compare" target="_blank" rel="noopener noreferrer" className="text-primary underline">defimath-compare</a>.
+                        On the supported domain the magnitude stays well below 1, so the suite enforces an <span className="text-white font-semibold">absolute</span> error only — <code className="text-primary">2e-14</code> per day — with no relative bound. Head-to-head measurements live in <a href="https://github.com/MerkleBlue/defimath-compare" target="_blank" rel="noopener noreferrer" className="text-primary underline">defimath-compare</a>.
                     </p>
                 </>
             )}
