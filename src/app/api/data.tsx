@@ -112,7 +112,7 @@ export const featuresData: {
     description: "Black-Scholes, binaries, Greeks, IV solver, futures, rates, statistics",
     link: { href: "/docs/", label: "See the full list" },
   },
-  { value: "0 dependencies", description: "pure Solidity ^0.8.31, MIT licensed" },
+  { value: "0 dependencies", description: "pure Solidity >=0.8.31 (0.9-ready), MIT licensed" },
   {
     value: "100% test coverage",
     description: "+ 116 property-based fuzz tests, 3.71M random executions per CI run",

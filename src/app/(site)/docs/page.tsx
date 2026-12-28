@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 const IMPORT_USE = `// SPDX-License-Identifier: MIT
-pragma solidity ^0.8.31;
+pragma solidity >=0.8.31 <0.10.0;
 
 import "defimath-lib/contracts/derivatives/BlackScholes.sol";
 
@@ -26,7 +26,7 @@ contract OptionsPricer {
 }`;
 
 const MATH_EXAMPLE = `// SPDX-License-Identifier: MIT
-pragma solidity ^0.8.31;
+pragma solidity >=0.8.31 <0.10.0;
 
 import "defimath-lib/contracts/math/Math.sol";
 
@@ -192,7 +192,7 @@ export default async function Page() {
             <div className="mt-6 p-6 rounded-md border border-dark_border border-opacity-60">
                 <p className="text-white font-medium mb-3">Compiler requirements</p>
                 <ul className="list-disc list-inside space-y-2 text-base font-medium text-muted text-opacity-95">
-                    <li>Solidity <code className="text-primary">^0.8.31</code></li>
+                    <li>Solidity <code className="text-primary">&gt;=0.8.31 &lt;0.10.0</code> — any 0.8.31+ or 0.9.x compiler</li>
                     <li>EVM target <code className="text-primary">osaka</code> (Fusaka)</li>
                 </ul>
                 <details className="mt-3 group">

@@ -36,7 +36,8 @@ const FAQ = async () => {
       question: "Which Solidity version and EVM target does it require?",
       answer: (
         <>
-          Solidity <code className="text-primary">^0.8.31</code> and{" "}
+          Solidity <code className="text-primary">&gt;=0.8.31 &lt;0.10.0</code> — any 0.8.31+ or
+          0.9.x compiler — and{" "}
           <code className="text-primary">evmVersion: &quot;osaka&quot;</code>. The 0.8.31 floor is
           the first version to expose the <code className="text-primary">clz</code> Yul builtin
           (EIP-7939), which powers <code className="text-primary">sqrt</code>,{" "}
@@ -47,7 +48,7 @@ const FAQ = async () => {
         </>
       ),
       answerText:
-        'Solidity ^0.8.31 and evmVersion: "osaka". The 0.8.31 floor is the first version to expose the clz Yul builtin (EIP-7939), which powers sqrt, cbrt, and ln. Add both to your hardhat.config.js / foundry.toml.',
+        'Solidity >=0.8.31 <0.10.0 — any 0.8.31+ or 0.9.x compiler — and evmVersion: "osaka". The 0.8.31 floor is the first version to expose the clz Yul builtin (EIP-7939), which powers sqrt, cbrt, and ln. Add both to your hardhat.config.js / foundry.toml.',
     },
     {
       question: "What use cases does this unlock?",
