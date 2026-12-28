@@ -1,0 +1,98 @@
+---
+title: "DeFiMath v4.2.0: ready for Solidity 0.9"
+date: 2026-12-28
+version: "4.2.0"
+excerpt: "Solidity 0.9.0 landed this month — the first breaking release in six years. v4.2.0 widens the source pragma to a range, so DeFiMath imports cleanly under 0.8.31+ and 0.9.x alike. The compiler bump to 0.8.39 also trims up to 118 gas off the implied-volatility solvers. Drop-in from v4.1.0."
+metaDescription: DeFiMath v4.2.0 adds Solidity 0.9 compatibility via a >=0.8.31 <0.10.0 range pragma, and cuts implied-volatility gas by up to 118. Drop-in upgrade from v4.1.0.
+metaKeywords:
+  - defimath v4.2.0
+  - solidity 0.9 library
+  - solidity version pragma range
+  - implied volatility solidity gas
+  - solidity math library
+  - solidity fixed-point math
+---
+
+[Solidity 0.9.0](https://soliditylang.org/blog/2026/12/08/solidity-0.9.0-release-announcement/)
+shipped on 8 December — the first breaking release in six years, and the start
+of a roughly annual cadence for breaking changes. One of those changes matters
+to every library author: a `^0.8.x` pragma does not admit 0.9, so any library
+still pinned that way is uncompilable for a project that has moved on.
+
+v4.2.0 fixes that for DeFiMath. The source pragma across all 22 `.sol` files
+widens from `^0.8.31` to a range:
+
+```solidity
+pragma solidity >=0.8.31 <0.10.0;
+```
+
+Nothing else in the Solidity source changed. No renames, no signature changes,
+no algorithm touched.
+
+## What "0.9 ready" actually means here
+
+It means verified, not assumed. solc 0.9.0 compiles the library and passes the
+complete suite — all 759 Hardhat tests and 116 Foundry properties. None of
+0.9.0's removals touch DeFiMath: no `pragma abicoder`, no `.send`/`.transfer`,
+no virtual modifiers, no internal-function-pointer comparisons, no
+`memory-safe-assembly` comments. The `clz` builtin and `evmVersion: "osaka"`
+requirements are unchanged, and 0.9.0 kept Osaka.
+
+The 0.8.31 floor still stands, and still for the same reason: 0.8.31 is the
+first compiler to expose the `clz` Yul builtin that powers `sqrt`, `cbrt`, and
+`ln`.
+
+One deliberate choice worth stating plainly: **the canonical build stays on
+0.8.x** — specifically 0.8.39. DeFiMath is benchmarked head-to-head against
+PRBMath, Solady, ABDK, SolStat, Derivexyz, Premia and others in
+[defimath-compare](https://github.com/MerkleBlue/defimath-compare#readme), and
+every one of those libraries is still pinned below 0.9. Building DeFiMath under
+0.9 while its competitors compile under 0.8 would make the comparison
+cross-compiler, and a gas table whose columns came from different compilers is
+not a gas table. So the range pragma is there for *your* project; the published
+numbers stay measured on one compiler for everyone.
+
+## Implied volatility got cheaper
+
+The canonical compiler moved from 0.8.36 to 0.8.39 in the same release, and
+that alone trimmed gas off all four implied-volatility solver paths:
+
+<div class="rounded-md border border-dark_border border-opacity-60 overflow-x-auto my-4">
+  <table class="w-full text-base">
+    <thead>
+      <tr class="text-left text-muted text-opacity-60 border-b border-dark_border border-opacity-40">
+        <th class="py-3 px-4 font-medium whitespace-nowrap">Function</th>
+        <th class="py-3 px-4 font-medium text-right">v4.1.0</th>
+        <th class="py-3 px-4 font-medium text-right">v4.2.0</th>
+        <th class="py-3 px-4 font-medium text-right">Change</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="border-b border-dark_border border-opacity-20"><td class="py-2 px-4 font-mono whitespace-nowrap"><a href="/docs/black-scholes/impliedvolatility/" class="text-primary underline">impliedVolatility</a> <span class="text-muted text-opacity-60">(call)</span></td><td class="py-2 px-4 text-right text-muted text-opacity-95">11,668</td><td class="py-2 px-4 text-right font-semibold text-white">11,564</td><td class="py-2 px-4 text-right text-primary font-semibold">−104</td></tr>
+      <tr class="border-b border-dark_border border-opacity-20"><td class="py-2 px-4 font-mono whitespace-nowrap"><a href="/docs/black-scholes/impliedvolatility/" class="text-primary underline">impliedVolatility</a> <span class="text-muted text-opacity-60">(put)</span></td><td class="py-2 px-4 text-right text-muted text-opacity-95">11,743</td><td class="py-2 px-4 text-right font-semibold text-white">11,625</td><td class="py-2 px-4 text-right text-primary font-semibold">−118</td></tr>
+      <tr class="border-b border-dark_border border-opacity-20"><td class="py-2 px-4 font-mono whitespace-nowrap"><a href="/docs/black-76/impliedvolatility/" class="text-primary underline">Black-76 impliedVolatility</a> <span class="text-muted text-opacity-60">(call)</span></td><td class="py-2 px-4 text-right text-muted text-opacity-95">11,760</td><td class="py-2 px-4 text-right font-semibold text-white">11,663</td><td class="py-2 px-4 text-right text-primary font-semibold">−97</td></tr>
+      <tr><td class="py-2 px-4 font-mono whitespace-nowrap"><a href="/docs/black-76/impliedvolatility/" class="text-primary underline">Black-76 impliedVolatility</a> <span class="text-muted text-opacity-60">(put)</span></td><td class="py-2 px-4 text-right text-muted text-opacity-95">11,802</td><td class="py-2 px-4 text-right font-semibold text-white">11,705</td><td class="py-2 px-4 text-right text-primary font-semibold">−97</td></tr>
+    </tbody>
+  </table>
+</div>
+
+Credit where it belongs: this is the compiler's win, not ours. Not one line of
+library Solidity changed, and 0.9.0 produces gas identical to 0.8.39 — so the
+saving came from somewhere in 0.8.37 through 0.8.39, not from the breaking
+release. The iterative Newton-Raphson solvers are where it shows up, because
+small codegen differences compound across iterations; every other function in
+the library is byte-for-byte identical in gas.
+
+## Upgrading
+
+Drop-in. v4.2.0 is v4.1.0 with a wider pragma and a newer compiler — no
+renames, no signature changes, no precision movement anywhere. If your project
+is on 0.8.x you need do nothing at all; if you have moved to 0.9, the import
+now simply works.
+
+```
+npm install defimath-lib
+```
+
+- Release notes: [github.com/MerkleBlue/defimath/releases/tag/v4.2.0](https://github.com/MerkleBlue/defimath/releases/tag/v4.2.0)
+- Package: [npmjs.com/package/defimath-lib](https://www.npmjs.com/package/defimath-lib)
